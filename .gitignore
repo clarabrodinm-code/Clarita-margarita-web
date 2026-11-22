@@ -4,5 +4,6 @@ data/mensajes.json
 *.log
 .env
 .env.*
+!.env.example
 *.pem
 credentials.json

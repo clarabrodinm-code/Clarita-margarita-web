@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { NextResponse } from "next/server";
 import { getPiece, tipos, type Tipo } from "@/lib/catalog";
+import { notifyEnquiry } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -99,6 +100,13 @@ export async function POST(request: Request) {
     await writeFile(file, JSON.stringify(list, null, 2), "utf8");
   } catch {
     return reply(request, asJson, false, "guardar");
+  }
+
+  const tipoLabel = tipos.find((item) => item.value === entry.tipo)?.label || entry.tipo;
+  try {
+    await notifyEnquiry({ ...entry, tipo: tipoLabel });
+  } catch {
+    console.error("contact mail failed");
   }
 
   return reply(request, asJson, true);
