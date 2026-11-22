@@ -93,22 +93,26 @@ export async function POST(request: Request) {
     piezaNombre: known?.name || "",
   };
 
+  let saved = false;
   try {
     await mkdir(path.dirname(file), { recursive: true });
     const list = await readList();
     list.push(entry);
     await writeFile(file, JSON.stringify(list, null, 2), "utf8");
+    saved = true;
   } catch {
-    return reply(request, asJson, false, "guardar");
+    saved = false;
   }
 
   const tipoLabel = tipos.find((item) => item.value === entry.tipo)?.label || entry.tipo;
+  let mailed = false;
   try {
-    await notifyEnquiry({ ...entry, tipo: tipoLabel });
+    mailed = await notifyEnquiry({ ...entry, tipo: tipoLabel });
   } catch {
     console.error("contact mail failed");
   }
 
+  if (!saved && !mailed) return reply(request, asJson, false, "guardar");
   return reply(request, asJson, true);
 }
 
