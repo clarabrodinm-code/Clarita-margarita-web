@@ -55,6 +55,7 @@ export function floristGraph() {
         description:
           "Clarita Margarita Flores es una floristería en Valencia. Compone flores para bodas, bautizos, comuniones y eventos, y también ramos y centros de flor natural. El presupuesto se pide por el formulario de contacto. No publica calle ni teléfono.",
         url: site.url,
+        sameAs: [site.instagram],
         image: abs("/photos/ramo-alba.jpg"),
         logo: abs("/brand/m.png"),
         address: {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 import { ContactButton } from "./contact-button";
 
 const links = [
@@ -21,6 +22,11 @@ export function Footer() {
           <p className="foot-title">Clarita Margarita</p>
           <p className="foot-tag">Flores que cuentan historias.</p>
           <p>Valencia, España</p>
+          <p>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+          </p>
         </div>
         <div className="col">
           <p className="foot-label">La casa</p>

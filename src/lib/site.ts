@@ -7,6 +7,7 @@ export const site = {
   description:
     "Floristería en Valencia para bodas, bautizos, comuniones y eventos. Ramos, centros y flores de ceremonia, con flor natural y de temporada.",
   title: "Clarita Margarita Flores | Floristería en Valencia",
+  instagram: "https://www.instagram.com/clarita.margarita/",
 };
 
 export function abs(path: string) {
