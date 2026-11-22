@@ -1,0 +1,8 @@
+node_modules
+.next
+data/mensajes.json
+*.log
+.env
+.env.*
+*.pem
+credentials.json
